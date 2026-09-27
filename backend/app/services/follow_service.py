@@ -1,4 +1,4 @@
-from app.repositories.follow_repository import send_follow_request,accept_follow_request,reject_follow_request,unfollow_follower_request,get_followers_request,get_following_request,get_pending_request
+from app.repositories.follow_repository import send_follow_request,accept_follow_request,reject_follow_request,unfollow_follower_request,get_followers_request,get_following_request,get_pending_request,fetch_pending_follow_requests
 
 def send_follow_request_service(follower_id:int,following_id:int)->dict:
     if follower_id==following_id:
@@ -20,7 +20,7 @@ def reject_follow_request_service(follower_id:int,following_id:int)->dict:
 def unfollow_follow_request_service(follower_id:int,following_id:int)->dict:
     result=unfollow_follower_request(follower_id,following_id)
     if not result:
-        raise ValueError("You are not currently following this user")   # ✅ fixed
+        raise ValueError("You are not currently following this user")  
     return result
 
 def get_followers_service(user_id:int)->list[dict]:
@@ -31,3 +31,6 @@ def get_following_service(user_id:int)->list[dict]:
 
 def get_pending_service(user_id:int)->list[dict]:
     return get_pending_request(user_id)
+
+def get_pending_follow_requests_service(user_id: int) -> list[dict]:
+    return fetch_pending_follow_requests(user_id)

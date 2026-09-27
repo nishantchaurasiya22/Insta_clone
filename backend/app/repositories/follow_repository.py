@@ -151,3 +151,29 @@ def get_pending_request(user_id: int) -> list[dict]:
     finally:
         cur.close()
         release_connection(conn)
+
+def fetch_pending_follow_requests(user_id: int) -> list[dict]:
+    conn = get_connection()
+    cur = conn.cursor(cursor_factory=RealDictCursor)
+
+    try:
+        cur.execute(
+            """
+            SELECT
+                u.id,
+                u.id AS user_id,
+                u.user_name,
+                u.profile_image
+            FROM follows f
+            JOIN users u ON u.id = f.follower_id
+            WHERE f.following_id = %s
+            AND f.status = 'pending'
+            """,
+            (user_id,)
+        )
+
+        return cur.fetchall()
+
+    finally:
+        cur.close()
+        release_connection(conn)

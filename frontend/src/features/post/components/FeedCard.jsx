@@ -2,14 +2,14 @@ import { CiHeart } from "react-icons/ci";
 import "../styles/feed-card.scss"
 import useFollow from "../../follow/hooks/useFollow";
 
-const FeedCard = ({  feedCardDetail}) => {
+const FeedCard = ({ feedCardDetail }) => {
     const { user_name, caption, profile_image, image_url, user_id } = feedCardDetail
-    const{handleSendFollowRequest,request}=useFollow()
-    const isRequested=request?.includes(user_id)
+    const { handleSendFollowRequest, sentRequests } = useFollow()
 
-    const handleFollow=()=>{
-        if(isRequested) return;
-        
+    const isRequested = sentRequests?.includes(user_id)
+
+    const handleClick = () => {
+        if (isRequested) return
         handleSendFollowRequest(user_id)
     }
 
@@ -21,8 +21,9 @@ const FeedCard = ({  feedCardDetail}) => {
                     <h2>{user_name}</h2>
                 </div>
 
-                <button className="follow-btn" onClick={handleFollow} disabled={isRequested} >{isRequested?"Requested":"Follow"} </button>
-
+                <button className="follow-btn" onClick={handleClick} disabled={isRequested}>
+                    {isRequested ? "Requested" : "Follow"}
+                </button>
             </div>
             <img src={image_url} />
             <h4>{caption}</h4>

@@ -15,3 +15,14 @@ try{
     throw err
 }}
 
+export const get_pending_follow_requests=async()=>{
+try{
+ const response=await axiosInstance.get("/request/pending")
+ return response.data
+}catch(err){
+ const status=err?.response?.status
+  if(status===500){
+        console.log("Internal server error");
+    }
+    throw err
+}}

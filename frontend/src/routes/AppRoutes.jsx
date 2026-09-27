@@ -10,6 +10,7 @@ import CreatePost from "../features/post/components/CreatePost"
 import { PostProvider } from "../features/post/post.context"
 import { FollowProvider } from "../features/follow/follow.context"
 import Feed from "../features/post/components/Feed"
+import FollowRequests from "../features/follow/components/FollowRequests"
 
 
 const AppRoutes = () => {
@@ -55,7 +56,12 @@ const AppRoutes = () => {
                                 {
                                     path: "create_post",
                                     element: <CreatePost />
-                                }]
+                                },
+                                 {
+                                    path: "/home/follow_requests",
+                                    element:<FollowRequests/>
+                                }
+                            ]
                         }]
                 }]
         }])

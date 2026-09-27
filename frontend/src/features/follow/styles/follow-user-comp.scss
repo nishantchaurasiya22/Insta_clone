@@ -1,0 +1,36 @@
+.follow-req-user{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1F1F22;
+    padding:1rem;
+    width: 60%;
+    border-radius: 12px;
+    gap: 2rem;
+    img{
+        width: 55px;
+        border-radius: 50%;
+    }
+    button{
+        padding:0.5rem 2rem;
+        border: none;
+        outline: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        height:fit-content;
+        transition: background-color 0.5s ease;
+    }
+    .accept-btn{
+        background-color: rgba(0, 128, 0, 0.281);
+    }
+     .reject-btn{
+        background-color: rgba(255, 0, 0, 0.211);
+    }
+    .accept-btn:hover{
+        background-color: green;
+    }
+    .reject-btn:hover{
+        background-color: red;
+    }
+}
